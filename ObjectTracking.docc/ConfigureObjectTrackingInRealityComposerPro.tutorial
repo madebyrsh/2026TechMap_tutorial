@@ -1,10 +1,10 @@
 @Tutorial(time: 15) {
     @Intro(title: "Reality Composer Pro에서 Object Tracking 설정하기") {
-        파일을 Object Anchor에 연결해요. 보물상자를 따라갈 비행기 모델을 붙여요.
+        앞에서 만든 `.referenceobject`⁠를 Object Anchor에 연결하고, 보물상자를 따라다닐 비행기를 붙여요.
 
         ## 이번 실습
 
-        다른 물건으로 실습한다면 앞에서 만든 파일과 띄울 3D 모델을 가져와요.
+        보물상자 대신 다른 물건으로 실습한다면, 그 물건으로 만든 `.referenceobject`⁠와 띄우고 싶은 3D 모델을 준비해요.
 
         ## 실습 요약
 
@@ -15,18 +15,16 @@
 
     @Section(title: "실습용 Scene 열기") {
         @ContentAndMedia {
-            Reality Composer Pro에서 실습용 Scene을 열고 파일을 가져올 준비를 해요. 앞에서 학습하지 않았다면 [보물상자 예제 파일 (ZIP)](/2026TechMap_tutorial/downloads/TreasureChest-example.zip)을 받아요. ZIP에 있는 `.referenceobject`⁠는 이번 챕터에서 연결해요. USDZ는 Chapter 3에서 가림을 만들 때 사용해요.
+            이 실습은 완성 프로젝트에서 진행해요. [완성 프로젝트](https://github.com/madebyrsh/2026TechMap_tutorial/tree/main/ObjectTrackingWithRCP)를 받아 `ObjectTrackingWithRCP.xcodeproj`⁠를 Xcode로 열어요. Reality Composer Pro 패키지 `RealityKitContent`⁠와 실습할 Scene `ObjectTrackingScene`⁠이 들어 있어요.
 
-            예제 프로젝트에는 `RealityKitContent`⁠와 `ObjectTrackingScene`⁠이 들어 있어요. 새 visionOS 프로젝트에서 시작한다면 프로젝트를 만들 때 `Immersive Space Renderer`⁠를 `RealityKit`⁠으로 선택해요.
+            완성 프로젝트에는 Anchor와 비행기 설정도 이미 되어 있어요. 아래 Step을 따라가며 각 설정이 어디 있는지 확인하고, 직접 만들어 보고 싶다면 `TreasureChestAnchor`⁠를 지운 뒤 따라 해요. 내 프로젝트로 시작한다면 Xcode에서 visionOS App 템플릿으로 새 프로젝트를 만들 때 `Immersive Space Renderer`⁠를 `RealityKit`⁠으로 선택해요.
+
+            Chapter 1을 건너뛰었다면 [보물상자 예제 파일 (ZIP)](/2026TechMap_tutorial/downloads/TreasureChest-example.zip)도 받아 두세요. 두 파일 중 `.referenceobject`⁠는 이번 실습에서, `.usdz`⁠는 Chapter 3에서 가림을 만들 때 써요.
         }
 
         @Steps {
             @Step {
-                **Reality Composer Pro를 열어요.** Xcode의 Project navigator에서 `Packages` → `RealityKitContent`⁠를 펼쳐요. 아래 패키지 항목을 선택해요.\
-                `Package.realitycomposerpro`\
-                \
-                선택한 항목의 메뉴에서 아래 명령을 실행해요.\
-                `Open in Reality Composer Pro`
+                **Reality Composer Pro를 열어요.** Xcode 왼쪽 Project navigator에서 `Packages` → `RealityKitContent`⁠를 펼치고 `Package.realitycomposerpro`⁠를 선택해요. 그다음 메뉴에서 `Open in Reality Composer Pro`⁠를 눌러요.
 
                 @Image(source: "xcode-realitykitcontent-package.png", alt: "Xcode에서 Package.realitycomposerpro를 선택하고 Reality Composer Pro로 여는 화면")
             }
@@ -38,12 +36,7 @@
             }
 
             @Step {
-                **파일 두 개를 확인해요.** `RealityKitContent.rkassets`⁠에 앞에서 만든 `.referenceobject`⁠와 화면에 띄울 3D 모델이 있는지 확인해요.\
-                \
-                예제 파일은 아래 두 개예요.\
-                \
-                `TreasureChest.referenceobject`\
-                `ToyBiplane.usdz`
+                **파일 두 개가 있는지 확인해요.** `RealityKitContent.rkassets` 안에 `.referenceobject`⁠와 화면에 띄울 3D 모델이 있어야 해요. 예제에서는 `TreasureChest.referenceobject`⁠와 `ToyBiplane.usdz`⁠예요.
 
                 @Image(source: "rcp-toybiplane-placement.png", alt: "Reality Composer Pro의 Project Browser에 있는 ToyBiplane.usdz와 TreasureChest.referenceobject")
             }
@@ -54,16 +47,16 @@
 
     @Section(title: "Object Anchor 설정하기") {
         @ContentAndMedia {
-            Object Anchor에 `.referenceobject`⁠를 연결해요. 실물의 위치와 방향을 비행기 배치의 기준으로 삼을 수 있어요.
+            `.referenceobject`⁠를 Object Anchor에 연결하면, 실물의 위치와 방향을 비행기를 놓는 기준으로 쓸 수 있어요.
 
-            완성 예제에는 `TreasureChestAnchor`⁠가 이미 있어요. Anchor를 새로 만들지 말고, 기존 설정을 확인해요.
+            완성 프로젝트에는 `TreasureChestAnchor`⁠가 이미 있어요. 새로 만들지 않고 이 Anchor를 선택해 설정을 확인해도 돼요.
         }
 
         @Steps {
             @Step {
-                **Anchor로 쓸 Entity를 준비해요.** 왼쪽 Scene navigator 아래에서 `+`⁠를 눌러요. 메뉴에서 `Transform`⁠을 선택해요.\
+                **Anchor로 쓸 Entity를 만들어요.** 왼쪽 Scene navigator 아래의 `+`⁠를 누르고 `Transform`⁠을 선택해요.\
                 \
-                완성 예제에서는 기존 Anchor인 `TreasureChestAnchor`를 선택해요.
+                완성 프로젝트라면 새로 만들지 않고 `TreasureChestAnchor`⁠를 선택해요.
 
                 @Image(source: "rcp-add-anchor-entity.png", alt: "Scene navigator의 추가 메뉴에서 Transform을 선택하는 화면")
             }
@@ -81,10 +74,7 @@
             }
 
             @Step {
-                **Reference Object 파일을 연결해요.** `Anchor Object`⁠에서 `Choose…`⁠를 눌러요. 사용할 파일을 고른 뒤 `Select`⁠를 눌러요.\
-                \
-                예제 Reference Object 파일:\
-                `TreasureChest.referenceobject`
+                **Reference Object 파일을 연결해요.** `Anchor Object`⁠의 `Choose…`⁠를 눌러 파일을 고르고 `Select`⁠를 눌러요. 예제에서는 `TreasureChest.referenceobject`⁠를 골라요.
 
                 @Image(source: "rcp-object-anchor-settings2.png", alt: "Reference Object 파일을 고르고 Select 버튼으로 연결하는 화면")
             }
@@ -99,18 +89,18 @@
 
     @Section(title: "비행기 배치하기") {
         @ContentAndMedia {
-            비행기를 Object Anchor 아래에 놓아요. Apple Vision Pro가 상자를 인식하면 비행기도 따라가요.
+            비행기를 Object Anchor 아래에 넣으면, Apple Vision Pro가 상자를 알아봤을 때 비행기도 상자를 따라 움직여요.
 
-            위치, 회전, 크기는 Anchor를 기준으로 정해요. 반투명 보물상자를 보며 비행기 위치를 맞춰요.
+            비행기의 위치, 회전, 크기는 Anchor를 기준으로 정해져요. 반투명 보물상자를 보면서 자리를 잡아요.
 
             @Image(source: reference-object-cue-placement, alt: "Reality Composer Pro 캡처에서 배치한 비행기와 반투명 보물상자 기준 모델을 가리키는 그림")
         }
 
         @Steps {
             @Step {
-                **비행기 모델을 추가해요.** Project Browser에서 `ToyBiplane.usdz`⁠를 찾아요. 파일을 3D View로 끌어와 Scene에 넣어요.\
+                **비행기 모델을 추가해요.** Project Browser에서 `ToyBiplane.usdz`⁠를 찾아 3D View로 끌어다 놓아요.\
                 \
-                예제에 비행기가 있다면 새로 추가하지 않아요. 기존 `ToyBiplane`⁠을 사용해요.
+                완성 프로젝트에는 `ToyBiplane`⁠이 이미 있으니 새로 넣지 않아도 돼요.
 
                 @Image(source: "rcp-add-toybiplane.png", alt: "Reality Composer Pro의 Asset Library에서 Toy Biplane을 선택한 화면")
             }
@@ -126,7 +116,7 @@
             @Step {
                 **비행기 위치를 맞춰요.** 비행기를 선택한 뒤 Inspector를 열어요. 위치(`Position`), 방향(`Rotation`), 크기(`Scale`)를 조절해요.\
                 \
-                Anchor는 그대로 두고 비행기만 움직여요. 다른 물건에는 예제 값을 그대로 쓰지 않아요. 반투명 가이드를 보면서 위치를 맞춰요.
+                Anchor는 그대로 두고 비행기만 움직여요. 다른 물건이라면 예제 값 대신 반투명 가이드를 보며 직접 맞춰요.
 
                 @Image(source: "rcp-toybiplane-placement.png", alt: "반투명 보물상자를 기준으로 비행기를 배치한 화면")
             }
@@ -135,22 +125,18 @@
 
     @Section(title: "설정 확인하고 저장하기") {
         @ContentAndMedia {
-            Swift에서 Scene을 불러오기 전에 Anchor 연결과 비행기 배치를 확인해요.
-
-            Scene 이름도 확인해요. 다음 실습에서 Swift가 같은 이름으로 Scene을 불러와요.
+            Swift에서 Scene을 불러오기 전에 Anchor 연결과 비행기 위치를 한 번 더 확인해요. 다음 실습에서 Swift가 Scene을 이름으로 불러오기 때문에 Scene 이름도 확인해 둬요.
         }
 
         @Steps {
             @Step {
-                **Object Anchor 설정을 확인해요.** Inspector에서 `Anchoring`⁠이 있는지 봐요. `Target`⁠에는 `Object`⁠가 선택돼 있어야 해요. `Anchor Object`⁠에서 연결한 파일도 확인해요. 앞에서 고른 `.referenceobject`⁠가 맞는지 봐요.
+                **Object Anchor 설정을 확인해요.** Inspector의 `Anchoring`⁠에서 `Target`⁠이 `Object`⁠인지, `Anchor Object`⁠에 앞에서 고른 `.referenceobject`⁠가 연결돼 있는지 봐요.
 
                 @Image(source: "rcp-object-anchor-settings4.png", alt: "Inspector에서 Target이 Object로 설정되고 Reference Object가 연결된 화면")
             }
 
             @Step {
-                **비행기가 Anchor 아래에 있는지 봐요.** Scene navigator에서 Anchor를 펼쳐요. 예제에서는 `TreasureChestAnchor`를 펼쳤을 때 아래 목록에 `ToyBiplane`⁠이 들어 있어야 해요.\
-                \
-                비행기 이름이 Anchor와 나란히 보이면 Anchor 아래로 끌어 놓아요.
+                **비행기가 Anchor 아래에 있는지 봐요.** Scene navigator에서 `TreasureChestAnchor`⁠를 펼쳤을 때 `ToyBiplane`⁠이 한 칸 안쪽에 있어야 해요. 나란히 있다면 Anchor 위로 끌어다 놓아요.
 
                 @Image(source: "rcp-anchor-hierarchy.png", alt: "Scene navigator에서 ToyBiplane이 TreasureChestAnchor보다 한 칸 안쪽에 있는 화면")
             }
@@ -164,9 +150,7 @@
             }
 
             @Step {
-                **Scene 이름을 확인하고 저장해요.** 예제에서 불러올 Scene 이름은 `ObjectTrackingScene`이에요.\
-                \
-                Scene을 저장하고 Xcode로 돌아가요. 다음 실습에서 `RealityView`⁠에 연결해요.
+                **Scene 이름을 확인하고 저장해요.** 예제의 Scene 이름은 `ObjectTrackingScene`⁠이에요. 저장한 뒤 Xcode로 돌아가요. 다음 실습에서 이 Scene을 `RealityView`⁠에 연결해요.
 
                 @Image(source: "rcp-object-tracking-scene-assets.png", alt: "Reality Composer Pro에서 ObjectTrackingScene 이름과 프로젝트 파일을 확인하는 화면")
             }

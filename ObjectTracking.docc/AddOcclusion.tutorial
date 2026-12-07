@@ -1,12 +1,12 @@
 @Tutorial(time: 15) {
     @Intro(title: "보물상자 뒤에서 비행기 가리기") {
-        지금은 비행기가 보물상자 뒤를 지나도 앞에 떠 있는 것처럼 보일 수 있어요.\
+        지금은 비행기가 보물상자 뒤로 돌아가도 상자 앞에 떠 있는 것처럼 보여요.\
         상자 모양의 보이지 않는 모델을 실물과 같은 자리에 놓아, 비행기가 뒤를 지날 때 가려지게 해요.
 
         ## 이번 실습
 
-        보물상자 USDZ를 인식 위치에 맞추고, 뒤쪽을 가리는 Occlusion Material을 적용해요.\
-        비행기가 상자 앞을 지날 때는 보이고, 뒤로 돌아갈 때는 겹치는 부분만 가려져요.
+        보물상자 USDZ를 실물 위치에 맞춰 놓고, 뒤쪽을 가리는 Occlusion Material을 입혀요.\
+        그러면 비행기가 상자 앞에서는 보이고, 뒤로 돌아가면 상자와 겹치는 부분만 가려져요.
 
         ## 실습 요약
 
@@ -17,40 +17,29 @@
 
     @Section(title: "가림에 쓸 모델 준비하기") {
         @ContentAndMedia {
-            비행기가 실물 뒤로 숨는 것처럼 보이려면, 가림에 쓰는 모델의 모양과 크기, 방향을 실물에 맞춰야 해요.\
-            네모난 물건은 단순한 Box로도 충분하지만, 보물상자처럼 뚜껑이 볼록하고 잠금쇠가 튀어나온 물건은 같은 USDZ를 쓰는 편이 정확해요.
+            비행기가 실물 뒤로 숨는 것처럼 보이려면 가림용 모델의 모양과 크기, 방향이 실물과 맞아야 해요.\
+            네모난 물건은 Box 하나로도 충분하지만, 보물상자처럼 뚜껑이 볼록하고 잠금쇠가 튀어나온 물건은 같은 USDZ를 쓰는 게 더 정확해요.
 
-            학습한 `.referenceobject`⁠는 물건을 알아보는 데 쓰는 파일이에요.\
-            가림 효과를 적용할 모델은 별도로 넣어요. 예제에서는 학습에 사용한 `TreasureChest.usdz`⁠를 다시 써요.
+            `.referenceobject`⁠는 물건을 알아보는 데만 쓰여요. 가림용 모델은 따로 넣어야 하고, 예제에서는 학습에 썼던 `TreasureChest.usdz`⁠를 다시 써요.
 
             @Image(source: "usdz-model-inspection.png", alt: "가림 모델로도 사용할 보물상자 USDZ의 형태를 확인하는 화면")
         }
 
         @Steps {
             @Step {
-                **가림에 쓸 USDZ를 준비해요.** 예제에서는 Create ML에 넣었던 USDZ를 다시 써요.\
-                예제 파일: `TreasureChest.usdz`\
-                \
-                내 물건의 USDZ는 크기와 모양을 실물에 맞춰요.\
-                원점과 축은 같은 기준을 사용해요.\
-                형태가 단순하면 실물 외곽에 맞는 간단한 모델을 써도 돼요.
+                **가림에 쓸 USDZ를 준비해요.** 예제에서는 Create ML에 넣었던 `TreasureChest.usdz`⁠를 다시 써요. 내 물건이라면 크기와 모양, 원점과 방향이 실물과 같은 USDZ를 준비해요. 모양이 단순하면 실물 외곽에 맞춘 간단한 모델도 괜찮아요.
 
                 @Image(source: "usdz-model-inspection.png", alt: "학습과 가림에 같이 쓰는 보물상자 USDZ의 모양을 살펴보는 화면")
             }
 
             @Step {
-                **앵커 아래에 가림 모델을 담을 Entity를 만들어요.** `TreasureChestAnchor` 아래에 Transform Entity를 추가해요. 새 Entity의 이름은 `Occlusion`⁠으로 바꿔요.\
-                \
-                예제에서는 Position과 Rotation을 각각 `(0, 0, 0)`⁠으로, Scale을 `(1, 1, 1)`⁠로 설정해요.
+                **Anchor 아래에 가림 모델을 담을 Entity를 만들어요.** `TreasureChestAnchor` 아래에 Transform Entity를 추가하고 이름을 `Occlusion`⁠으로 바꿔요. 예제에서는 Position과 Rotation을 `(0, 0, 0)`, Scale을 `(1, 1, 1)`⁠로 둬요.
 
                 @Image(source: occlusion-anchor-container, alt: "TreasureChestAnchor 바로 아래에 Occlusion을 추가한 계층도")
             }
 
             @Step {
-                **USDZ를 Occlusion 아래에 배치해요.** `TreasureChest.usdz`⁠를 Scene에 추가해요.\
-                `OcclusionTreasureChest`⁠로 이름을 바꿔요.\
-                Hierarchy에서 옮길 위치를 찾아요.\
-                `TreasureChestAnchor` 아래의 `Occlusion`⁠에 놓아요.
+                **USDZ를 Occlusion 아래에 놓아요.** `TreasureChest.usdz`⁠를 Scene에 추가하고 이름을 `OcclusionTreasureChest`⁠로 바꿔요. 그다음 Hierarchy에서 `TreasureChestAnchor` 아래 `Occlusion` 안으로 옮겨요.
 
                 @Image(source: occlusion-anchor-usdz, alt: "Occlusion 바로 아래에 OcclusionTreasureChest USDZ를 배치한 계층도")
             }
@@ -59,9 +48,9 @@
 
     @Section(title: "실물과 같은 위치에 맞추기") {
         @ContentAndMedia {
-            Reality Composer Pro의 3D 뷰에서 보이는 반투명 상자는 인식할 물건의 위치와 방향을 보여 줘요. 이 반투명 모델을 Reference Object cue라고 해요.
+            Reality Composer Pro 3D 뷰의 반투명 상자는 실물이 인식될 위치와 방향을 보여 줘요. 이 반투명 모델을 Reference Object cue라고 불러요.
 
-            가림 모델을 반투명 상자에 겹쳐 놓아요. Apple Vision Pro가 실물을 인식하면 두 모델은 같은 앵커를 기준으로 자리 잡아요.
+            가림 모델을 이 반투명 상자에 겹쳐 놓으면, Apple Vision Pro가 실물을 알아봤을 때 가림 모델도 실물과 같은 자리에 놓여요.
 
             @Image(source: "rcp-occlusion-viewport-front.png", alt: "Reality Composer Pro에서 반투명 보물상자 위치에 가림 모델을 맞춘 화면")
         }
@@ -75,14 +64,13 @@
             }
 
             @Step {
-                **위치, 방향, 크기를 기준 모델에 맞춰요.** 예제의 `TreasureChest.usdz`⁠는 원점과 단위가 같아요.\
-                `OcclusionTreasureChest`⁠에 아래 값을 써요.\
+                **위치, 방향, 크기를 반투명 상자에 맞춰요.** 예제의 `TreasureChest.usdz`⁠는 원점과 단위가 같아서, `OcclusionTreasureChest`⁠에 아래 값을 그대로 쓰면 돼요.\
                 \
                 Position: `(0, 0, 0)`\
                 Rotation: `(0, 0, 0)`\
                 Scale: `(1, 1, 1)`\
                 \
-                다른 USDZ를 쓴다면 원점이나 단위가 다를 수 있어요. 기준 모델에 겹쳐 보이도록 값을 조정해요.
+                다른 USDZ라면 원점이나 단위가 다를 수 있어요. 반투명 상자와 겹쳐 보일 때까지 값을 조절해요.
 
                 @Image(source: "rcp-occlusion-viewport-front.png", alt: "Reality Composer Pro에서 보물상자 가림 모델을 기준 모델에 겹쳐 놓은 화면")
             }
@@ -98,18 +86,15 @@
 
     @Section(title: "Occlusion Material 적용하기") {
         @ContentAndMedia {
-            일반 Material을 쓰면 보물상자 모델 자체가 화면에 보여요.\
-            Occlusion Material을 적용하면 상자는 보이지 않지만, 바로 뒤에 겹치는 비행기 부분은 가릴 수 있어요.
+            일반 Material을 쓰면 보물상자 모델이 그대로 화면에 보여요.\
+            Occlusion Material을 쓰면 상자 자체는 보이지 않으면서, 그 뒤에 겹친 비행기 부분만 가려 줘요.
 
             @Image(source: occlusion-depth-order, alt: "보이지 않는 가림 모델을 기준으로 어느 위치에서 비행기가 보이고 가려지는지 비교한 그림")
         }
 
         @Steps {
             @Step {
-                **가림에 쓸 Material을 만들어요.** Hierarchy의 + 메뉴에서 `Material > Shader Graph`⁠를 선택해요.\
-                이름은 `OcclusionMaterial`⁠로 지정해요.\
-                완성 예제의 위치: `OcclusionTreasureChest` 아래\
-                보물상자 모양을 담고 있는 USDZ의 `Geometry > Mesh`⁠는 그대로 둬요.
+                **가림에 쓸 Material을 만들어요.** Hierarchy의 + 메뉴에서 `Material > Shader Graph`⁠를 고르고 이름을 `OcclusionMaterial`⁠로 지어요. 완성 예제에서는 `OcclusionTreasureChest` 아래에 있어요. USDZ 안의 `Geometry > Mesh`⁠는 건드리지 않아요.
 
                 @Image(source: "rcp-occlusion-shader-add-menu.png", alt: "Reality Composer Pro에서 새 Shader Graph Material을 추가하는 화면")
             }
@@ -117,18 +102,13 @@
             @Step {
                 **Shader Graph에서 Occlusion Surface를 연결해요.** `OcclusionMaterial`⁠의 Shader Graph를 열고 `Occlusion Surface (RealityKit)` 노드를 찾아요. 이 노드를 `Outputs`⁠의 `Custom Surface`⁠에 연결해요.\
                 \
-                이 Material을 쓰면 Mesh 모양대로 뒤쪽을 가릴 수 있어요.
+                이렇게 만든 Material을 입히면 Mesh 모양대로 그 뒤가 가려져요.
 
                 @Image(source: "rcp-occlusion-shader-nodes.png", alt: "Reality Composer Pro Shader Graph에서 Occlusion Surface를 Outputs의 Custom Surface에 연결한 화면")
             }
 
             @Step {
-                **Mesh가 쓸 Material을 바꿔요.** Hierarchy에서 가림 모델을 펼쳐요.\
-                열 위치: `OcclusionTreasureChest` 안의 `Geometry > Mesh`\
-                \
-                Inspector의 `Material Binding`⁠에 새로 만든 Material을 지정해요.\
-                지정할 Material: `OcclusionMaterial`\
-                기존 Mesh나 원래 Material은 삭제하지 않아도 돼요.
+                **Mesh가 쓸 Material을 바꿔요.** Hierarchy에서 `OcclusionTreasureChest` 안의 `Geometry > Mesh`⁠를 열어요. Inspector의 `Material Binding`⁠에서 `OcclusionMaterial`⁠을 골라요. 원래 Mesh나 Material은 지우지 않아도 돼요.
 
                 @Image(source: occlusion-mesh-binding, alt: "Geometry의 Mesh에서 Material Binding을 OcclusionMaterial로 지정하는 설정도")
             }
@@ -137,22 +117,16 @@
 
     @Section(title: "비행기가 가려지는지 확인하기") {
         @ContentAndMedia {
-            두 파일은 같은 보물상자를 기준으로 하지만 쓰임이 달라요.
+            두 파일 모두 같은 보물상자에서 나왔지만 하는 일이 달라요.
 
-            Apple Vision Pro가 인식에 쓰는 파일:\
-            `TreasureChest.referenceobject`\
-            실물을 알아보고 Object Anchor의 위치와 방향을 잡아요.
+            `TreasureChest.referenceobject`⁠는 Apple Vision Pro가 실물을 알아보고 Object Anchor의 위치와 방향을 잡는 데 써요. Occlusion Material을 입힌 `TreasureChest.usdz`⁠는 같은 자리에서 비행기를 가려요.
 
-            같은 위치에서 비행기를 가리는 건 Occlusion Material을 적용한 `TreasureChest.usdz` 모델이에요.
-
-            `.referenceobject`⁠를 가림 모델 대신 쓸 수 없고, 가림 모델만 넣어도 Object Tracking이 시작되지 않아요.
+            그래서 `.referenceobject`⁠로 가림을 대신할 수 없고, 가림 모델만 있어서는 Object Tracking이 시작되지 않아요.
         }
 
         @Steps {
             @Step {
-                **두 파일이 어디에 연결됐는지 확인해요.** `TreasureChestAnchor`⁠를 선택해요. Inspector의 `Anchoring Component`⁠에 `.referenceobject`⁠가 연결됐는지 확인해요.\
-                \
-                가림용 USDZ는 같은 Anchor 아래의 `Occlusion`⁠에 넣어요.
+                **두 파일이 어디에 연결됐는지 확인해요.** `TreasureChestAnchor`⁠를 선택하고, Inspector의 `Anchoring Component`⁠에 `.referenceobject`⁠가 연결돼 있는지 봐요. 가림용 USDZ는 같은 Anchor 아래 `Occlusion` 안에 있어야 해요.
 
                 @Image(source: tracked-transform-hierarchy, alt: "TreasureChestAnchor 아래에 Occlusion 모델을 배치한 계층 구조")
             }
@@ -164,14 +138,13 @@
             }
 
             @Step {
-                **비행기가 상자 뒤에 있을 때를 확인해요.** 뒤로 넘어가면 상자와 겹치는 부분부터 가려져야 해요.\
-                Reality Composer Pro 미리보기에서 기본 구성을 보고, 실제 상자와 가림 경계가 맞는지는 Apple Vision Pro에서 확인해요.
+                **비행기가 상자 뒤에 있을 때를 확인해요.** 뒤로 넘어가면 상자와 겹치는 부분부터 가려져야 해요. Reality Composer Pro 미리보기에서는 기본 동작만 보고, 실제 상자와 경계가 맞는지는 Apple Vision Pro에서 확인해요.
 
                 @Image(source: occlusion-plane-hidden, alt: "상자 뒤로 지나갈 때 상자와 겹친 비행기 부분만 가려지는 모식도")
             }
         }
 
-        비행기가 상자 앞에서는 보이고 뒤에서는 겹치는 부분만 가려지면 기본 구성이 된 거예요.\
-        실제로 보이는 경계는 모델을 실물에 얼마나 정확하게 맞췄는지, 실물의 위치를 얼마나 안정적으로 따라가는지에 따라 달라져요.
+        비행기가 상자 앞에서는 보이고 뒤에서는 겹친 부분만 가려지면 설정은 끝났어요.\
+        실제로 가려지는 경계가 얼마나 깔끔한지는 가림 모델을 실물에 얼마나 정확히 맞췄는지, 실물을 얼마나 안정적으로 따라가는지에 따라 달라져요.
     }
 }

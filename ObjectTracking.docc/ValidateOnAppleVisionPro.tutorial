@@ -1,12 +1,11 @@
 @Tutorial(time: 10) {
     @Intro(title: "Apple Vision Pro에서 실물로 확인하기") {
-        앞에서 만든 앱을 Apple Vision Pro에서 열어요.\
-        보물상자를 바라보고 비행기가 나타나는지 확인해요.\
-        비행기가 상자 주위를 돌다가 뒤에서 가려지는지도 봐요.
+        앞에서 만든 앱을 Apple Vision Pro에서 열고 보물상자를 바라봐요.\
+        비행기가 나타나 상자 주위를 돌고, 뒤로 돌아갈 때 가려지는지 확인해요.
 
         ## 이번 실습
 
-        새 기능을 추가하지 않고 앞에서 만든 설정이 제대로 맞물리는지 살펴봐요.
+        새로 만드는 건 없어요. 앞에서 한 설정들이 실제로 잘 맞물리는지 확인해요.
 
         ## 실습 요약
 
@@ -14,50 +13,42 @@
         - **확인할 것:** 물건 인식, 비행기 위치, 반복 회전, 가림
         - **실습 시간:** **10분**
 
-        **시뮬레이터에서 확인할 수 있는 것**\
-        앱 실행과 Immersive Space 열기\
-        Reality Composer Pro에서 저장한 Scene 불러오기\
-        Apple Vision Pro에서는 실물 인식, 비행기 위치, 반복 회전과 가림을 확인해요.
+        **시뮬레이터와 실기기의 차이**\
+        앱 실행, Immersive Space 열기, Scene 불러오기는 시뮬레이터에서도 확인할 수 있어요. 실물 인식, 비행기 위치, 반복 회전, 가림은 Apple Vision Pro에서만 확인할 수 있어요.
     }
 
     @Section(title: "실제 물체 인식 확인하기") {
         @ContentAndMedia {
-            Object Anchor는 `.referenceobject`⁠에 담긴 실물 모양을 바탕으로 물건을 알아봐요.\
-            인식한 물건의 위치와 방향을 따라가요.
+            Object Anchor는 `.referenceobject`⁠에 담긴 모양을 바탕으로 실물을 알아보고, 그 위치와 방향을 계속 따라가요.
 
-            상자를 알아보면 그 위치가 비행기의 기준이 돼요.\
-            배치에 쓰는 Anchor는 `TreasureChestAnchor`⁠예요.\
-            그 아래에 둔 `ToyBiplane`⁠이 상자 근처에 떠야 해요.
+            상자를 알아보면 `TreasureChestAnchor`⁠가 상자 위치에 놓이고, 그 아래에 둔 `ToyBiplane`⁠이 상자 근처에 나타나야 해요.
 
             @Image(source: device-validation-flow, alt: "Object Anchor가 Reference Object를 사용해 보물상자를 인식하면 비행기가 나타나는 순서")
         }
 
         @Steps {
             @Step {
-                **학습한 물건과 같은 실물을 준비해요.** 내 물건을 학습했다면 그 물건을 가져와요. 예제 파일을 썼다면 학습에 사용한 것과 같은 보물상자가 필요해요.\
+                **학습한 물건과 같은 실물을 준비해요.** 내 물건을 학습했다면 그 물건을, 예제 파일을 썼다면 그 파일을 학습할 때 쓴 것과 같은 보물상자를 준비해요.\
                 \
-                그 상자가 없어도 Mac에서 앞 단계까지 따라갈 수 있어요. 다만 예제 파일로 다른 물건을 인식할 수는 없어요.
+                상자가 없어도 Mac에서 앞 단계까지는 따라 할 수 있어요. 다만 예제 파일로 다른 물건을 알아보게 할 수는 없어요.
 
                 @Image(source: "usdz-object-features", alt: "예제에서 사용하는 보물상자 모델의 볼록한 뚜껑과 잠금쇠")
             }
 
             @Step {
-                **Apple Vision Pro에서 앱을 실행해요.** 창에서 `오브젝트 트래킹 시작`⁠을 선택해요.\
-                앱에 등록한 `ObjectTrackingSpace`⁠가 열리는지 확인해요.
+                **Apple Vision Pro에서 앱을 실행해요.** 창에서 `오브젝트 트래킹 시작`⁠을 눌러 Immersive Space가 열리는지 확인해요.
 
                 @Image(source: "visionos-app-button-closed.png", alt: "앱이 처음 열렸을 때 오브젝트 트래킹 시작 버튼이 보이는 화면")
             }
 
             @Step {
-                **보물상자를 바라봐요.** 상자 근처에 `ToyBiplane`⁠이 나타나는지 확인해요.\
-                비행기가 보이면 Object Anchor가 준비한 상자를 인식한 거예요.
+                **보물상자를 바라봐요.** 상자 근처에 `ToyBiplane`⁠이 나타나면 Object Anchor가 상자를 알아본 거예요.
 
                 @Image(source: "device-validation-flow", alt: "보물상자를 인식해 Anchor를 기준으로 ToyBiplane을 표시하는 흐름을 보여 주는 도식")
             }
 
             @Step {
-                **보는 위치를 바꿔 봐요.** 정면에서 본 뒤 고개를 조금 옆으로 움직여요.\
-                보는 각도가 바뀌어도 비행기의 궤도 중심이 상자에 맞춰 같은 자리에 남는지 살펴봐요.
+                **보는 위치를 바꿔 봐요.** 정면에서 본 뒤 고개를 옆으로 조금 움직여요. 보는 각도가 바뀌어도 비행기의 궤도가 상자를 기준으로 같은 자리에 있는지 살펴봐요.
 
                 @Image(source: "tracked-transform-hierarchy", alt: "보는 각도가 바뀌어도 비행기와 궤도 중심의 기준이 같은 Anchor임을 보여 주는 계층도")
             }
@@ -66,16 +57,14 @@
 
     @Section(title: "Animation 확인하기") {
         @ContentAndMedia {
-            Chapter 3에서 만든 Orbit Animation이 상자를 중심으로 도는지 확인해요.\
-            Anchor가 Scene에 추가되면 `OnAddedToScene`⁠이 `LoopOrbitToyBiplane`⁠을 시작해요. 이 Timeline은 한 바퀴짜리 `OrbitToyBiplane`⁠을 반복해서 재생해요.
+            Chapter 3에서 만든 회전이 상자를 중심으로 이어지는지 확인해요. Anchor가 Scene에 들어오면 `OnAddedToScene`⁠이 `LoopOrbitToyBiplane`⁠을 시작하고, 이 Timeline이 한 바퀴짜리 `OrbitToyBiplane`⁠을 계속 반복해요.
 
-            `Pivot`⁠은 별도의 World Anchor가 아니에요.\
-            `TreasureChestAnchor` 안에서 비행기가 돌 중심을 정하는 Transform이에요.
+            `Pivot`⁠은 공간에 따로 고정된 Anchor가 아니에요. `TreasureChestAnchor` 안에서 비행기가 돌 중심을 정하는 위치예요.
         }
 
         @Steps {
             @Step {
-                **비행기가 도는 위치를 살펴봐요.** `ToyBiplane`⁠이 상자와 동떨어진 지점이 아니라 Chapter 3에서 정한 궤도를 따라 도는지 확인해요.
+                **비행기가 도는 위치를 살펴봐요.** `ToyBiplane`⁠이 상자와 동떨어진 곳이 아니라 Chapter 3에서 정한 궤도를 따라 상자 주위를 도는지 확인해요.
 
                 @Image(source: chapter-virtual-content, alt: "비행기가 보물상자 가운데의 Pivot을 중심으로 도는 모습")
             }
@@ -87,8 +76,7 @@
             }
 
             @Step {
-                **이동 방향과 비행기 앞부분을 봐요.** 비행기가 설정한 방향으로 움직이는지 확인해요.\
-                `Orient To Path`⁠를 켰다면 비행기 앞부분이 움직이는 방향을 향해야 해요.
+                **이동 방향과 비행기 앞부분을 봐요.** 비행기가 설정한 방향으로 도는지, `Orient To Path`⁠를 켰다면 앞부분이 날아가는 방향을 향하는지 봐요.
 
                 @Image(source: orbit-action-settings, alt: "Y축 방향, 반시계 방향, 13초, 한 바퀴, Orient To Path 설정표")
             }
@@ -103,11 +91,9 @@
 
     @Section(title: "Occlusion 확인하기") {
         @ContentAndMedia {
-            가림(Occlusion)에 쓰는 모델은 화면에 보물상자를 하나 더 그리지 않아요.\
-            대신 실물의 겉모양을 기준으로 무엇이 앞에 있고 뒤에 있는지 정해요.
+            가림 모델은 화면에 보물상자를 하나 더 그리지 않아요. 실물의 겉모양을 기준으로 비행기가 상자 앞에 있는지 뒤에 있는지만 판단해요.
 
-            `Geometry > Mesh`⁠에 적용한 `OcclusionMaterial`⁠이 모델 뒤쪽의 비행기를 가려요.\
-            `.referenceobject`⁠가 상자를 알아보고 따라가는 역할과는 달라요.
+            비행기를 가리는 건 `Geometry > Mesh`⁠에 입힌 `OcclusionMaterial`⁠이에요. 상자를 알아보고 따라가는 `.referenceobject`⁠와는 하는 일이 달라요.
 
             @Image(source: occlusion-depth-order, alt: "비행기가 실제 보물상자 앞에 있을 때는 보이고 뒤에서는 겹친 부분이 가려지는 모습")
         }
@@ -144,9 +130,9 @@
 
     @Section(title: "전체 경험 확인하기") {
         @ContentAndMedia {
-            준비한 USDZ와 Apple Vision Pro에서 본 결과가 어떻게 이어지는지 되짚어 봐요.\
-            Create ML에서 만든 파일은 실물을 알아보는 데 쓰고, Object Anchor는 비행기를 놓을 기준을 잡아요.\
-            비행기가 그 기준에 맞춰 돌고, 상자 뒤를 지날 때 가려지면 앞 챕터에서 만든 설정이 모두 연결된 거예요.
+            처음 준비한 USDZ부터 Apple Vision Pro에서 본 결과까지 어떻게 이어지는지 정리해 봐요.\
+            Create ML에서 만든 파일로 실물을 알아보고, Object Anchor가 비행기를 놓을 기준을 잡아요.\
+            비행기가 그 기준에 맞춰 돌고 상자 뒤에서 가려진다면 앞 챕터의 설정이 모두 연결된 거예요.
 
             @Image(source: chapter-device-validation, alt: "인식부터 가림까지 최종 확인 순서를 보여 주는 도식")
         }
@@ -180,59 +166,47 @@
 
     @Section(title: "문제가 있다면 어디부터 확인할까?") {
         @ContentAndMedia {
-            여러 설정을 한꺼번에 바꾸지 않아요.\
-            예상한 결과와 처음 달라지는 곳부터 확인해요.
-
-            실물 인식, 위치, 회전, 가림 순서로 살펴봐요.\
-            어느 단계에서 문제가 시작되는지 찾아요.
+            여러 설정을 한꺼번에 바꾸지 말고, 처음으로 예상과 달라지는 곳부터 확인해요.\
+            실물 인식, 위치, 회전, 가림 순서로 보면서 어느 단계에서 문제가 시작되는지 찾아요.
 
             @Image(source: validation-diagnostic-flow, alt: "실물 인식, 위치, 회전, 가림 순서로 문제의 원인을 찾는 순서")
         }
 
         @Steps {
             @Step {
-                **물건을 인식하지 못한다면:** 실제 물건이 `.referenceobject`⁠를 학습할 때 사용한 물건과 같은지 확인해요. 지금 물건을 보는 각도가 `Viewing Angles`⁠에 포함돼 있는지도 봐요.\
-                \
-                마지막으로 올바른 Reference Object가 Object Anchor에 연결됐는지 확인해요.
+                **물건을 알아보지 못한다면:** 지금 보는 물건이 `.referenceobject`⁠를 학습할 때 쓴 물건과 같은지, 보고 있는 방향이 `Viewing Angles`⁠에 포함되는지 확인해요. 마지막으로 Object Anchor에 맞는 Reference Object가 연결돼 있는지 봐요.
 
                 @Image(source: "rcp-object-anchor-settings4.png", alt: "Reality Composer Pro에서 Object Anchor에 연결할 Reference Object를 확인하는 화면")
             }
 
             @Step {
-                **인식은 되지만 비행기 위치가 어긋난다면:** 먼저 비행기가 Anchor 아래에 있는지 확인해요.\
-                그다음 비행기의 로컬 Transform과, Reference Object cue에 모델이 맞춰져 있는지 살펴봐요.
+                **알아보긴 하는데 비행기 위치가 어긋난다면:** 먼저 비행기가 Anchor 아래에 있는지 봐요. 그다음 비행기의 Position, Rotation, Scale이 반투명 상자 기준으로 맞게 들어가 있는지 확인해요.
 
                 @Image(source: "rcp-toybiplane-placement.png", alt: "Reality Composer Pro에서 비행기 위치와 Reference Object cue를 함께 확인하는 화면")
             }
 
             @Step {
-                **비행기가 움직이지 않는다면:** `OnAddedToScene`⁠이 `LoopOrbitToyBiplane`⁠을 시작하는지 확인해요.\
-                반복 Timeline이 한 바퀴짜리 `OrbitToyBiplane`⁠에 연결돼 있어야 해요.
+                **비행기가 움직이지 않는다면:** `OnAddedToScene`⁠이 `LoopOrbitToyBiplane`⁠을 시작하는지, 그 안에 한 바퀴짜리 `OrbitToyBiplane`⁠이 들어 있는지 확인해요.
 
                 @Image(source: orbit-timeline-structure, alt: "Anchor의 On Added To Scene에서 LoopOrbitToyBiplane을 재생하도록 연결한 도식")
             }
 
             @Step {
-                **비행기가 엉뚱한 곳을 중심으로 돈다면:** `Pivot`⁠의 Transform을 살펴봐요.\
-                Orbit Action에서 회전 중심으로 같은 `Pivot`⁠을 선택했는지도 확인해요.
+                **비행기가 엉뚱한 곳을 중심으로 돈다면:** `Pivot`⁠의 위치를 확인하고, Orbit Action의 `Pivot Entity`⁠에 같은 `Pivot`⁠이 선택돼 있는지 봐요.
 
                 @Image(source: orbit-action-target, alt: "완성 예제에서 Orbit의 Target은 ToyBiplane, Pivot Entity는 Pivot인 설정표")
             }
 
             @Step {
-                **비행기가 상자 뒤에서도 보인다면:** 가림 모델을 실물과 비교해요.\
-                위치와 모양이 맞는지 확인해요.\
-                \
-                모델의 `Geometry > Mesh`⁠를 열어요.\
-                `OcclusionMaterial`⁠이 적용됐는지 확인해요.
+                **비행기가 상자 뒤에서도 보인다면:** 가림 모델의 위치와 모양이 실물과 맞는지 비교해요. 그리고 모델의 `Geometry > Mesh`⁠에 `OcclusionMaterial`⁠이 입혀져 있는지 확인해요.
 
                 @Image(source: occlusion-mesh-binding, alt: "OcclusionTreasureChest의 Mesh에 OcclusionMaterial을 지정하는 설정도")
             }
         }
 
-        여기서는 실물을 처음 알아보고 앞에서 만든 설정이 이어지는 데까지 확인했어요.
+        여기까지 실물을 처음 알아보고 앞의 설정이 이어지는지 확인했어요.
 
-        화면 밖으로 나갔다 돌아왔을 때 다시 인식하는지, 조명이나 빠른 움직임에 따라 인식률이 달라지는지 확인하고 싶다면 별도로 테스트해요. 성능 측정도 이번 실습 범위에는 포함하지 않아요.
+        화면 밖으로 나갔다 돌아왔을 때 다시 알아보는지, 조명이나 빠른 움직임에 따라 인식이 달라지는지는 이번 실습에서 다루지 않아요. 성능 측정도 마찬가지예요. 필요하다면 따로 테스트해요.
     }
 
     @Assessments {
@@ -293,7 +267,7 @@
         }
 
         @MultipleChoice {
-            세 가지 중 Apple Vision Pro 실기기와 학습에 사용한 물건이 꼭 필요한 확인은 무엇인가요?
+            Apple Vision Pro와 학습에 쓴 실물이 있어야만 확인할 수 있는 건 무엇인가요?
 
             @Choice(isCorrect: false) {
                 앱이 실행되고 Immersive Space가 열리는지 보는 일이에요.
@@ -307,7 +281,7 @@
                 Reality Composer Pro에서 저장한 Scene을 불러오는 일이에요.
 
                 @Justification(reaction: "다시 생각해 봐요.") {
-                    시뮬레이터에서도 저장한 Scene이 연결되는지 볼 수 있어요. 단, 실제 물건을 인식하는 건 별개의 확인이에요.
+                    Scene이 불러와지는지는 시뮬레이터에서도 볼 수 있어요. 실물을 알아보는 건 그다음 확인이에요.
                 }
             }
 
@@ -315,7 +289,7 @@
                 실물이 인식되고 비행기가 상자를 따라 움직이면서 뒤에서 가려지는지 보는 일이에요.
 
                 @Justification(reaction: "맞아요!") {
-                    실물 인식, 실제 위치에 맞춘 비행기 회전, 가림은 Apple Vision Pro를 쓰고 같은 물건을 바라봐야 확인할 수 있어요.
+                    실물 인식, 상자를 따라 도는 비행기, 가림은 Apple Vision Pro로 같은 물건을 바라봐야만 확인할 수 있어요.
                 }
             }
         }

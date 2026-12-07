@@ -1,13 +1,11 @@
 @Tutorial(time: 15) {
     @Intro(title: "비행기를 보물상자 주위로 돌리기") {
-        지금 비행기는 보물상자를 따라가지만, 상자 기준으로 제자리에 있어요.\
+        지금은 비행기가 보물상자를 따라다니긴 하지만, 상자 옆 한자리에 멈춰 있어요.\
         이번에는 상자 위에 궤도 중심을 잡고 비행기가 그 주위를 계속 돌게 해요.
 
         ## 이번 실습
 
-        `TreasureChestAnchor` 아래에 위치만 지정하는 `Pivot`⁠을 만들어요.\
-        비행기와 `Pivot`⁠을 같은 Anchor 아래에 나란히 둬요.\
-        Timeline과 Behavior도 연결해요.
+        `TreasureChestAnchor` 아래에 회전 중심이 될 `Pivot`⁠을 만들어 비행기와 나란히 둬요. 그다음 Timeline으로 한 바퀴 도는 움직임을 만들고, Behavior로 자동 반복되게 연결해요.
 
         ## 실습 요약
 
@@ -18,41 +16,28 @@
 
     @Section(title: "Anchor 좌표계 안에 회전 중심 만들기") {
         @ContentAndMedia {
-            Orbit에는 움직일 대상과 중심이 필요해요.\
-            Transform Entity를 회전 중심으로 써요.\
-            비행기는 그대로 두고 궤도만 옮길 수 있어요.
+            Orbit으로 비행기를 돌리려면 움직일 대상과 회전 중심이 필요해요. 회전 중심은 위치만 가진 Transform Entity로 만들어요. 이렇게 하면 비행기는 그대로 두고 궤도만 옮길 수 있어요.
 
-            완성 예제에는 `Pivot`⁠이 이미 있어요. 설정을 살펴봐요.\
-            직접 구성하는 경우에는 아래 순서대로 추가해요.
+            완성 프로젝트에는 `Pivot`⁠이 이미 있으니 설정만 살펴봐도 돼요. 직접 만든다면 아래 순서를 따라요.
 
             @Image(source: tracked-transform-hierarchy, alt: "TreasureChestAnchor 아래 Pivot, ToyBiplane, Occlusion이 나란히 놓인 구조")
         }
 
         @Steps {
             @Step {
-                **Anchor 아래에 회전 중심을 추가해요.** `TreasureChestAnchor` 아래에 Transform Entity를 추가해요.\
-                이름은 `Pivot`⁠으로 바꿔요.\
-                `Pivot`⁠과 `ToyBiplane`⁠은 같은 Anchor 아래에 나란히 놓아요.\
-                비행기를 `Pivot` 아래에 넣지 않아요.
+                **Anchor 아래에 회전 중심을 추가해요.** `TreasureChestAnchor` 아래에 Transform Entity를 추가하고 이름을 `Pivot`⁠으로 바꿔요. `Pivot`⁠과 `ToyBiplane`⁠은 같은 Anchor 아래에 나란히 둬요. 비행기를 `Pivot` 안에 넣지 않도록 주의해요.
 
                 @Image(source: orbit-pivot-setup, alt: "TreasureChestAnchor 아래에 ToyBiplane과 Pivot이 같은 깊이에 놓인 계층도")
             }
 
             @Step {
-                **회전 중심의 위치를 잡아요.** 예제 `Pivot`의 Position: `(0, 4, 0)`⁠cm\
-                X와 Z는 Anchor 원점에 둬요.\
-                높이인 Y만 4cm 위로 올려요.\
-                다른 물건을 쓴다면 반투명 Reference Object를 보며\
-                회전 중심을 잡아요.
+                **회전 중심의 위치를 잡아요.** 예제에서는 `Pivot`⁠의 Position을 `(0, 4, 0)`⁠cm로 둬요. 상자 원점에서 높이만 4cm 올린 자리예요. 다른 물건이라면 반투명 Reference Object를 보면서 자리를 잡아요.
 
                 @Image(source: orbit-pivot-position, alt: "Anchor 원점에서 Pivot을 Y축으로 4cm 올린 위치를 나타낸 그림")
             }
 
             @Step {
-                **비행기의 시작 위치를 확인해요.** 예제 `ToyBiplane`의 Position: `(-10, 3, 0)`⁠cm\
-                Scale은 `(0.15, 0.15, 0.15)`⁠예요.\
-                위에서 본 비행기와 중심의 거리가 궤도 반지름이에요.\
-                비행기를 `Pivot`⁠과 다른 위치에 둬요.
+                **비행기의 시작 위치를 확인해요.** 예제 `ToyBiplane`⁠의 Position은 `(-10, 3, 0)`⁠cm, Scale은 `(0.15, 0.15, 0.15)`⁠예요. 위에서 봤을 때 비행기와 `Pivot` 사이 거리가 궤도의 반지름이 돼요. 그래서 비행기는 `Pivot`⁠과 다른 자리에 있어야 해요.
 
                 @Image(source: "rcp-toybiplane-placement.png", alt: "Reality Composer Pro에서 ToyBiplane의 시작 Position과 Scale을 확인하는 화면")
             }
@@ -61,118 +46,78 @@
 
     @Section(title: "Orbit Timeline 구성하기") {
         @ContentAndMedia {
-            Timeline은 어떤 Action을 언제 실행할지 정해요.\
-            먼저 비행기가 한 바퀴 도는 Timeline을 만들어요.\
-            자동 시작과 반복은 다음 섹션에서 설정해요.
+            Timeline은 어떤 동작을 언제 실행할지 정하는 곳이에요. 먼저 비행기가 한 바퀴 도는 Timeline을 만들고, 자동 시작과 반복은 다음 섹션에서 설정해요.
 
             @Image(source: orbit-action-target, alt: "Orbit Action의 Target은 ToyBiplane이고 Pivot Entity는 Pivot이라는 그림")
         }
 
         @Steps {
             @Step {
-                **한 바퀴를 담을 Timeline을 만들어요.** Timeline 편집기에서 새 Timeline을 추가해요.\
-                이름은 `OrbitToyBiplane`⁠으로 지정해요.\
-                반복 재생용 Timeline과 구분되는 이름이에요.
+                **한 바퀴를 담을 Timeline을 만들어요.** Timeline 편집기에서 새 Timeline을 추가하고 이름을 `OrbitToyBiplane`⁠으로 지어요. 뒤에서 만들 반복용 Timeline과 헷갈리지 않게 하려는 이름이에요.
 
                 @Image(source: "rcp-orbit-animation.png", alt: "Reality Composer Pro Timeline 편집기의 Create Timeline 버튼")
             }
 
             @Step {
-                **움직일 대상을 골라요.** Track에 `Orbit` Action을 추가해요.\
-                Hierarchy에서 `Target`을 골라요.\
-                `TreasureChestAnchor` 아래의 `ToyBiplane`이에요.
+                **움직일 대상을 골라요.** Track에 `Orbit` Action을 추가하고, `Target`⁠에서 `TreasureChestAnchor` 아래의 `ToyBiplane`⁠을 골라요.
 
                 @Image(source: "rcp-orbit-animation2.png", alt: "Orbit Action의 Target으로 ToyBiplane을 선택한 화면")
             }
 
             @Step {
-                **비행기가 돌 중심을 골라요.** Orbit에서 `Pivot Entity`를 찾아요.\
-                `TreasureChestAnchor` 아래의 `Pivot`⁠을 선택해요.\
-                두 항목이 가리키는 대상을 확인해요.\
-                Target: 비행기\
-                Pivot Entity: 회전 중심
+                **비행기가 돌 중심을 골라요.** `Pivot Entity`⁠에서 `TreasureChestAnchor` 아래의 `Pivot`⁠을 골라요. `Target`⁠은 움직일 비행기, `Pivot Entity`⁠는 회전 중심이에요.
 
                 @Image(source: orbit-action-target, alt: "Orbit의 Target은 ToyBiplane, Pivot Entity는 Pivot인 설정표")
             }
 
             @Step {
-                **도는 방향과 속도를 정해요.** `Axis`⁠를 Y 방향 `(0, 1, 0)`⁠으로 두면 비행기가 수평으로 돌아요.\
-                `Orbit Direction`:\
-                `Counter Clockwise`\
-                `Duration`: 13초\
-                `Revolutions`: 1\
-                `Orient To Path`⁠를 켜요.\
-                미리보기에서 비행기가 진행 방향을 보는지 확인해요.
+                **도는 방향과 속도를 정해요.** `Axis`⁠를 `(0, 1, 0)`⁠으로 두면 비행기가 바닥과 나란히 돌아요. `Orbit Direction`⁠은 `Counter Clockwise`, `Duration`⁠은 13초, `Revolutions`⁠는 1로 두고 `Orient To Path`⁠를 켜요. 미리보기에서 비행기 앞부분이 날아가는 방향을 보는지 확인해요.
 
                 @Image(source: orbit-action-settings, alt: "Y축 방향, 반시계 방향, 13초, 한 바퀴, Orient To Path 설정표")
             }
         }
-
-        저장한 Scene의 `/Root` 아래에서 Anchor를 찾아요.\
-        예제의 Anchor 이름:\
-        `TreasureChestAnchor`\
-        `target`⁠이 가리키는 비행기: `ToyBiplane`\
-        `pivotEntity`⁠가 가리키는 회전 중심: `Pivot`\
-        비행기와 회전 중심이 같은 Anchor 바로 아래에 나란히 있다는 뜻이에요.
     }
 
     @Section(title: "반복 Timeline과 Behavior 연결하기") {
         @ContentAndMedia {
-            `OrbitToyBiplane`⁠에는 한 바퀴의 움직임만 들어 있어요.\
-            계속 돌게 하려면 이 Timeline을 반복 재생할 Timeline을 만들어요.
+            `OrbitToyBiplane`⁠에는 한 바퀴만 들어 있어요. 계속 돌게 하려면 이 Timeline을 반복해서 재생하는 Timeline을 하나 더 만들어요.
 
-            Behavior의 Trigger는 시작할 때를 정해요.\
-            Action은 그때 할 일을 정해요.\
-            `TreasureChestAnchor`⁠가 Scene에 추가되면\
-            `LoopOrbitToyBiplane`⁠을 재생해요.
+            언제 재생할지는 Behavior로 정해요. Trigger는 ‘언제’, Action은 ‘무엇을’이에요. 여기서는 `TreasureChestAnchor`⁠가 Scene에 들어오면 `LoopOrbitToyBiplane`⁠을 재생하게 해요.
 
             @Image(source: orbit-timeline-structure, alt: "OnAddedToScene이 LoopOrbitToyBiplane을 시작하고 한 바퀴의 OrbitToyBiplane이 반복되는 구조")
         }
 
         @Steps {
             @Step {
-                **한 바퀴를 반복할 Timeline을 만들어요.** `OrbitToyBiplane`⁠이 기존 Timeline의 이름인지 확인해요.\
-                편집기 하단의 `+`로 새 Timeline을 만들어요.\
-                새 이름: `LoopOrbitToyBiplane`\
-                기존 `OrbitToyBiplane`⁠을 새 Timeline으로 끌어 놓아요.\
-                `Repeat Forever`⁠를 Inspector에서 켜요.
+                **한 바퀴를 반복할 Timeline을 만들어요.** 편집기 아래 `+`⁠로 새 Timeline을 만들고 이름을 `LoopOrbitToyBiplane`⁠으로 지어요. 앞에서 만든 `OrbitToyBiplane`⁠을 새 Timeline 안으로 끌어다 놓고, Inspector에서 `Repeat Forever`⁠를 켜요.
 
-                @Image(source: orbit-timeline-structure, alt: "OrbitToyBiplane을 LoopOrbitToyBiplane에서 반복하는 도식")
+                @Image(source: "rcp-loop-animation.png", alt: "LoopOrbitToyBiplane 안에 OrbitToyBiplane을 넣고 Inspector에서 Repeat Forever를 켠 Reality Composer Pro 화면")
             }
 
             @Step {
-                **자동으로 재생할 때를 정해요.** `TreasureChestAnchor`⁠의 Behaviors를 열어요.\
-                `On Added To Scene` Trigger를 추가해요.\
-                실행 중인 Scene에 Anchor가 추가되면 이 Trigger가 연결된 Action을 시작해요.
+                **언제 재생할지 정해요.** `TreasureChestAnchor`⁠의 Behaviors에 `On Added To Scene` Trigger를 추가해요. 앱이 실행되어 Anchor가 Scene에 들어오면 이 Trigger가 연결된 Action을 시작해요.
 
                 @Image(source: "rcp-on-added-to-scene-behavior.png", alt: "TreasureChestAnchor에 On Added To Scene Trigger를 추가한 화면")
             }
 
             @Step {
-                **반복 Timeline을 재생하도록 연결해요.** Behavior의 `Play Timeline` Action에서 `LoopOrbitToyBiplane`⁠을 선택해요.\
-                Scene 미리보기에서 비행기가 한 바퀴 뒤에도 계속 도는지 확인해요.
+                **반복 Timeline을 재생하도록 연결해요.** Behavior의 `Play Timeline` Action에서 `LoopOrbitToyBiplane`⁠을 고르고, 미리보기에서 비행기가 한 바퀴 뒤에도 계속 도는지 확인해요.
 
-                @Image(source: orbit-timeline-structure, alt: "Anchor의 On Added To Scene에서 LoopOrbitToyBiplane을 재생하도록 연결한 도식")
+                @Image(source: "rcp-on-added-to-scene-behavior2.png", alt: "TreasureChestAnchor의 OnAddedToScene Action에서 LoopOrbitToyBiplane을 고르는 Reality Composer Pro 화면")
             }
         }
     }
 
     @Section(title: "Orbit 결과 점검하기") {
         @ContentAndMedia {
-            비행기가 어디를 중심으로 도는지 봐요.\
-            한 바퀴 뒤에도 계속 도는지 살펴봐요.\
-            Reality Composer Pro 미리보기 또는\
-            visionOS 시뮬레이터에서 Timeline을 확인해요.
+            비행기가 어디를 중심으로 도는지, 한 바퀴 뒤에도 계속 도는지 Reality Composer Pro 미리보기나 visionOS 시뮬레이터에서 확인해요.
 
-            Apple Vision Pro에서 실물을 옮겨 봐요.\
-            비행기가 옮긴 물건 주위를 계속 도는지 확인해요.
+            Apple Vision Pro가 있다면 실물을 옮겨 보고, 비행기가 옮긴 상자 주위를 계속 도는지도 봐요.
         }
 
         @Steps {
             @Step {
-                **Hierarchy를 확인해요.** `TreasureChestAnchor` 아래를 열어요.\
-                `Pivot`⁠과 `ToyBiplane`⁠이 나란히 있어야 해요.\
-                `Pivot`⁠에 Anchoring Component는 없어요.
+                **Hierarchy를 확인해요.** `TreasureChestAnchor`⁠를 펼쳤을 때 `Pivot`⁠과 `ToyBiplane`⁠이 나란히 있어야 해요. `Pivot`⁠에는 Anchoring Component를 넣지 않아요.
 
                 @Image(source: orbit-pivot-setup, alt: "TreasureChestAnchor 아래에 ToyBiplane과 Pivot이 같은 깊이에 놓인 계층도")
             }
@@ -185,15 +130,12 @@
             }
 
             @Step {
-                **반복 재생이 이어지는지 확인해요.** `OnAddedToScene`⁠이 반복 Timeline을 시작해요.\
-                반복 Timeline: `LoopOrbitToyBiplane`\
-                반복할 움직임: `OrbitToyBiplane`
+                **반복 재생이 이어지는지 확인해요.** `OnAddedToScene`⁠이 `LoopOrbitToyBiplane`⁠을 시작하고, 이 Timeline이 한 바퀴짜리 `OrbitToyBiplane`⁠을 계속 반복하는지 봐요.
 
                 @Image(source: orbit-timeline-structure, alt: "Anchor의 On Added To Scene에서 LoopOrbitToyBiplane을 재생하도록 연결한 도식")
             }
         }
 
-        다음 <doc:AddOcclusion>에서 보이지 않는 보물상자 모델을 같은 Anchor 아래에 넣어요.\
-        비행기가 상자 뒤를 지날 때 가려지는 것처럼 보여요.
+        다음 <doc:AddOcclusion>에서는 같은 Anchor 아래에 보이지 않는 보물상자 모델을 넣어, 비행기가 상자 뒤를 지날 때 가려지게 해요.
     }
 }

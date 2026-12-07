@@ -4,8 +4,7 @@
 
         ## 배우는 것
 
-        - Create ML에 USDZ를 넣고 학습해요.\
-          완성 파일: `.referenceobject`
+        - Create ML에서 USDZ를 학습시켜 `.referenceobject` 파일을 만들어요.
         - Reality Composer Pro에서 `Object Anchor`로 비행기의 위치를 잡고 앱에서 불러와요.
         - 회전과 가림(Occlusion)을 설정하고, 실제 물건에서 결과를 확인해요.
 
@@ -24,14 +23,13 @@
           보물상자가 없어도 Mac에서 Chapter 2~3을 따라갈 수 있어요.\
           학습 없이 [Chapter 2에서 시작하기](doc:ConfigureObjectTrackingInRealityComposerPro)
 
-        Create ML 학습 대기 시간은 제외돼요.
+        표시된 시간에 Create ML 학습을 기다리는 시간은 들어가 있지 않아요.
 
         @Image(source: "rcp-toybiplane-placement.png", alt: "Reality Composer Pro에서 보물상자 앵커를 기준으로 가상 비행기의 위치와 크기를 설정하는 화면")
     }
 
     @Chapter(name: "Create ML에서 내 물건을 알아보게 준비하기") {
-        실제 물건과 모양과 크기가 맞는 USDZ를 준비해요.\
-        Create ML에 넣고 Apple Vision Pro가 물건을 알아보는 데 쓸 `.referenceobject`를 만들어요.
+        실물과 모양, 크기가 같은 USDZ를 Create ML에 넣고, Apple Vision Pro가 그 물건을 알아보는 데 쓸 `.referenceobject`⁠를 만들어요.
 
         @Image(source: chapter-reference-object-pipeline, alt: "현실 물체를 표현한 USDZ를 Create ML에서 학습하여 reference object를 만드는 흐름")
 
@@ -39,8 +37,8 @@
     }
 
     @Chapter(name: "보물상자를 기준으로 비행기 띄우기") {
-        Chapter 1에서 만들었거나 내려받은 `.referenceobject`를 Reality Composer Pro의 Object Anchor에 연결해요.\
-        저장한 Scene을 Mixed Immersive Space의 `RealityView`에 불러와 visionOS 앱에서 Object Tracking을 시작할 수 있게 해요.
+        Chapter 1에서 만들었거나 내려받은 `.referenceobject`⁠를 Reality Composer Pro의 Object Anchor에 연결하고, 상자 옆에 비행기를 놓아요.\
+        그다음 이 Scene을 앱에서 불러오면 Object Tracking이 시작돼요.
 
         @Image(source: chapter-object-tracking-experience, alt: "reference object를 Reality Composer Pro의 Object Anchor에 연결하고 visionOS RealityView에서 활성화하는 흐름")
 
@@ -49,9 +47,8 @@
     }
 
     @Chapter(name: "비행기를 상자 주위로 돌리기") {
-        보물상자를 따라가는 Anchor 아래에 회전 중심인 `Pivot`을 만들어요.\
-        Timeline과 Behavior를 연결해 `ToyBiplane`이 그 중심을 계속 돌게 해요.\
-        상자와 같은 위치에 둔 모델에 Occlusion Material을 적용하면, 비행기가 실제 상자 뒤를 지날 때 가려져요.
+        보물상자 위에 회전 중심(`Pivot`)을 만들고 `ToyBiplane`⁠이 그 주위를 계속 돌게 해요.\
+        그리고 상자와 같은 자리에 보이지 않는 상자 모델을 놓아, 비행기가 실제 상자 뒤로 지나갈 때 가려지게 해요.
 
         @Image(source: chapter-virtual-content, alt: "보물상자 주위를 도는 비행기가 보는 사람과 상자 사이에서는 보이고 건너편에서는 가려지는 도식")
 
@@ -60,9 +57,8 @@
     }
 
     @Chapter(name: "Apple Vision Pro에서 확인하기") {
-        Mac에서 준비한 앱을 Apple Vision Pro에서 열고 학습에 쓴 실물과 함께 확인해요.\
-        물건을 알아보는지, 비행기가 제 위치에서 계속 도는지, 상자 뒤에서 가려지는지 순서대로 봐요.\
-        예상과 다르다면 어느 설정부터 다시 볼지도 알아봐요.
+        Mac에서 만든 앱을 Apple Vision Pro에서 열고, 학습에 쓴 실물을 바라보며 확인해요.\
+        물건을 알아보는지, 비행기가 제자리에서 계속 도는지, 상자 뒤에서 가려지는지 차례로 보고, 예상과 다르면 어디부터 다시 볼지도 알아봐요.
 
         @Image(source: chapter-device-validation, alt: "Apple Vision Pro에서 실제 물체 인식부터 가상 콘텐츠, 반복 Animation과 Occlusion까지 순서대로 검증하는 흐름")
 
@@ -71,21 +67,19 @@
 
     @Resources {
         **보물상자 예제 파일**\
-        두 파일을 받고 Chapter 2부터 시작해요.\
-        필요한 파일만 따로 받아도 돼요.\
+        Chapter 1을 건너뛰고 Chapter 2부터 시작할 때 써요. 두 파일을 한 번에 받아도 되고, 필요한 것만 받아도 돼요.\
         [두 파일 한 번에 받기 (ZIP)](/2026TechMap_tutorial/downloads/TreasureChest-example.zip)\
         [TreasureChest.usdz](/2026TechMap_tutorial/downloads/TreasureChest.usdz)\
         [TreasureChest.referenceobject](/2026TechMap_tutorial/downloads/TreasureChest.referenceobject)\
         \
-        Chapter 4에서 실제로 물건을 알아보는지 확인하려면 학습에 사용한 것과 같은 실물 보물상자가 필요해요.\
+        Chapter 4에서 실제로 알아보는지까지 확인하려면, 이 파일을 학습할 때 쓴 것과 같은 실물 보물상자가 있어야 해요.\
         \
         **Apple Developer 영상**\
         [Create ML 학습 영상 보기](https://developer.apple.com/videos/play/wwdc2024/10101/?time=307)\
         영상 5:07부터 Reference Object를 만드는 방법이 나와요.
 
         @SampleCode(destination: "https://github.com/madebyrsh/2026TechMap_tutorial/tree/main/ObjectTrackingWithRCP") {
-            완성 프로젝트에서 두 가지를 볼 수 있어요.\
-            예제 비행기 `ToyBiplane.usdz`와 Reality Composer Pro의 설정이에요.
+            완성 프로젝트예요. 예제 비행기 `ToyBiplane.usdz`⁠와 Reality Composer Pro 설정이 모두 들어 있어요.
             - [프로젝트 열기](https://github.com/madebyrsh/2026TechMap_tutorial/tree/main/ObjectTrackingWithRCP)
         }
     }
