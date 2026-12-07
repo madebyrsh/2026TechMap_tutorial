@@ -2,11 +2,9 @@
     @Intro(title: "USDZ로 Reference Object 만들기") {
         ## 이번 실습
 
-        Create ML에서 파일을 만들어요: `.referenceobject`.\
-        Apple Vision Pro는 이 파일로 물건을 인식해요.
+        Create ML에서 `.referenceobject` 파일을 만들어요. Apple Vision Pro는 이 파일을 보고 실물을 알아봐요.
 
-        보물상자는 예제예요. 다른 물건으로 실습하려면\
-        그 물건의 모양과 크기에 맞는 USDZ로 시작하면 돼요.
+        예제는 보물상자예요. 다른 물건으로 해 보고 싶다면 그 물건과 모양, 크기가 같은 USDZ로 시작하면 돼요.
 
         ## 실습 요약
 
@@ -14,16 +12,14 @@
         - **만들 파일:** `.referenceobject`
         - **실습 시간:** **10분**
 
-          *Create ML 학습 대기 시간은 제외돼요.*
+  *Create ML 학습을 기다리는 시간은 빠져 있어요.*
     }
 
     @Section(title: "실습에 쓸 USDZ 준비하기") {
         @ContentAndMedia {
-            Apple Vision Pro가 실물 물건을 알아볼 수 있도록 Create ML에서 Reference Object를 만들어요.
+            보물상자 USDZ로 실습해요. 다른 물건이라면 그 물건의 USDZ를 쓰면 돼요.
 
-            여기서는 보물상자로 실습해요. 다른 물건으로 해보고 싶다면, 그 물건의 모양과 크기를 담은 USDZ를 사용하면 돼요.
-
-            먼저 전체 흐름을 따라가 보고 싶다면 [보물상자 예제 받기 (ZIP)](/2026TechMap_tutorial/downloads/TreasureChest-example.zip)에서 USDZ와 학습된 파일을 받아요. Create ML 학습을 건너뛰고 [Chapter 2부터 시작](doc:ConfigureObjectTrackingInRealityComposerPro)할 수 있어요.
+            학습은 건너뛰고 흐름부터 보고 싶다면 [보물상자 예제 파일 (ZIP)](/2026TechMap_tutorial/downloads/TreasureChest-example.zip)을 받아 [Chapter 2](doc:ConfigureObjectTrackingInRealityComposerPro)로 넘어가도 돼요. 학습을 마친 파일이 들어 있어요.
 
             @Image(source: "usdz-model-inspection.png", alt: "실습 예제로 사용한 보물상자의 USDZ 모델")
         }
@@ -132,14 +128,14 @@
 
     @Section(title: "학습하고 결과 저장하기") {
         @ContentAndMedia {
-            Create ML에서 USDZ를 학습시켜 `.referenceobject` 파일을 만들어요.
+            학습이 끝나면 `.referenceobject` 파일이 만들어져요.
 
-            USDZ는 물건의 3D 모델이에요. Reference Object는 Apple Vision Pro가 실물의 위치와 방향을 추적할 때 써요.
+            USDZ가 물건의 생김새를 담은 3D 모델이라면, `.referenceobject`⁠는 Apple Vision Pro가 실물을 찾고 따라갈 때 쓰는 파일이에요.
         }
 
         @Steps {
             @Step {
-                **학습을 시작해요.** 모델 크기와 인식 방향을 확인해요. `Settings` 왼쪽에 있는 재생 버튼을 눌러요.
+                **학습을 시작해요.** 크기와 인식 방향을 다시 한번 확인한 뒤, `Settings` 왼쪽의 재생 버튼을 눌러요.
 
                 @Image(source: "create-ml-model-settings.png", alt: "Create ML 상단에서 Settings 왼쪽에 있는 파란색 재생 버튼")
             }
@@ -159,6 +155,6 @@
             }
         }
 
-        다음 실습에서는 [Reality Composer Pro에서 Object Tracking 설정하기](doc:ConfigureObjectTrackingInRealityComposerPro)로 넘어가요. 저장한 파일을 Object Anchor에 연결해요.
+        다음 실습 [Reality Composer Pro에서 Object Tracking 설정하기](doc:ConfigureObjectTrackingInRealityComposerPro)에서는 방금 저장한 파일을 Object Anchor에 연결해요.
     }
 }
